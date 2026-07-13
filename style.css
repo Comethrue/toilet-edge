@@ -1,0 +1,516 @@
+:root {
+  font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", system-ui, sans-serif;
+  color: #f8f2df;
+  background: #17140f;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+html, body { width:100%; height:100%; margin:0; overflow:hidden; }
+body {
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(circle at 50% 15%, #443a26 0, #17140f 58%, #080705 100%);
+}
+button {
+  border:2px solid #332a1b;
+  border-radius:12px;
+  padding:12px 22px;
+  font:700 18px inherit;
+  color:#221b11;
+  background:#e8dcc0;
+  cursor:pointer;
+  box-shadow:0 5px 0 #6d5c3b;
+  transition:transform .08s, filter .15s;
+}
+button:hover { filter:brightness(1.08); transform:translateY(-1px); }
+button:active { transform:translateY(4px); box-shadow:0 1px 0 #6d5c3b; }
+button.primary { background:#e0b546; }
+#app { width:100%; height:100%; display:grid; place-items:center; padding:10px; }
+#game-shell {
+  position:relative;
+  width:min(calc(100vw - 20px), calc((100vh - 20px) * 16 / 9));
+  aspect-ratio:16/9;
+  overflow:hidden;
+  border:4px solid #16110a;
+  border-radius:14px;
+  background:#cddaba;
+  box-shadow:0 20px 80px #000b, inset 0 0 0 2px #877553;
+}
+canvas { width:100%; height:100%; display:block; image-rendering:auto; }
+.overlay {
+  position:absolute; inset:0;
+  display:none; align-items:center; justify-content:center;
+  background:#0a0805aa;
+  backdrop-filter:blur(2px);
+  z-index:20;
+}
+.overlay.visible { display:flex; }
+.bottom-overlay {
+  align-items:flex-end;
+  padding:0 8% 5%;
+  background:linear-gradient(transparent 45%, #090705bf);
+}
+.panel, .title-card, .dialogue-box, .gallery-window {
+  border:3px solid #332a1b;
+  background:#efe5cc;
+  color:#201a12;
+  box-shadow:0 12px 0 #3e3320, 0 25px 80px #0008;
+}
+.title-card {
+  width:min(590px, 86%);
+  padding:34px 42px;
+  border-radius:26px;
+  text-align:center;
+  background:
+    linear-gradient(#f7efd9ee, #e3d1a9ee),
+    url("assets/gallery/master_style_sheet.png") center/cover;
+}
+.eyebrow { margin:0 0 10px; font-weight:800; color:#6c5735; letter-spacing:.12em; }
+.title-card h1 { font-size:64px; line-height:.9; margin:8px 0 0; }
+.title-card h2 { font-size:38px; margin:10px 0 14px; color:#584223; }
+.tagline { font-size:20px; font-weight:700; }
+.menu-buttons { display:grid; gap:12px; margin:24px auto 12px; max-width:330px; }
+.small { font-size:13px; opacity:.75; }
+.loading-panel { min-width:360px; padding:30px; border-radius:20px; text-align:center; }
+.spinner {
+  width:54px; height:54px; margin:auto;
+  border:7px solid #c8b68d; border-top-color:#5f4c2c; border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+.dialogue-box {
+  position:relative;
+  width:min(1050px, 94%);
+  min-height:150px;
+  padding:35px 36px 24px;
+  border-radius:18px;
+  font-size:24px;
+}
+.dialogue-box p { margin:0; line-height:1.55; }
+.speaker {
+  position:absolute; top:-23px; left:24px;
+  padding:8px 20px; border:3px solid #332a1b; border-radius:12px;
+  background:#d2a63f; font-weight:900;
+}
+.dialogue-hint { text-align:right; margin-top:14px; font-size:14px; opacity:.65; }
+.upgrade-panel { width:min(1020px, 92%); padding:28px; border-radius:20px; text-align:center; }
+.upgrade-cards { display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; margin-top:22px; }
+.upgrade-card {
+  min-height:210px; padding:20px; border:3px solid #6c5934; border-radius:16px;
+  background:#fff7e2; cursor:pointer; display:flex; flex-direction:column; align-items:center;
+}
+.upgrade-card img { width:95px; height:95px; object-fit:contain; }
+.upgrade-card h3 { margin:8px 0; font-size:23px; }
+.upgrade-card p { margin:0; font-size:15px; line-height:1.5; }
+.compact-panel { width:390px; padding:30px; border-radius:22px; text-align:center; display:grid; gap:12px; }
+.compact-panel h2 { font-size:38px; margin:0 0 10px; }
+.result-panel { width:540px; padding:30px; border-radius:22px; text-align:center; display:grid; gap:12px; }
+.result-panel img { width:165px; height:165px; object-fit:contain; margin:auto; }
+.result-panel h2 { font-size:38px; margin:0; }
+.result-panel p { font-size:20px; white-space:pre-line; }
+.help-panel { position:relative; width:min(760px, 90%); padding:32px; border-radius:22px; }
+.help-grid { display:grid; gap:12px; margin:20px 0; }
+.help-grid div { display:flex; align-items:center; gap:10px; }
+kbd { padding:6px 10px; border:2px solid #5b4a2c; border-radius:7px; background:#fff9e8; box-shadow:0 3px #8f7850; font-weight:bold; }
+.close-button {
+  position:absolute; top:12px; right:14px;
+  width:44px; height:44px; padding:0; border-radius:50%; font-size:28px;
+}
+.gallery-overlay { background:#090704ef; }
+.gallery-window {
+  position:relative; width:94%; height:92%; border-radius:18px; overflow:hidden;
+  display:flex; flex-direction:column;
+}
+.gallery-window header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:18px 70px 14px 24px; border-bottom:2px solid #5a492b;
+}
+.gallery-window h2 { margin:0; font-size:30px; }
+.gallery-window p { margin:5px 0 0; opacity:.7; }
+.gallery-grid {
+  overflow:auto; padding:20px;
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:18px;
+}
+.gallery-item { border:2px solid #7a6743; border-radius:12px; background:#fff9e9; overflow:hidden; }
+.gallery-item img { width:100%; aspect-ratio:4/3; object-fit:contain; background:#eee7d7; display:block; cursor:zoom-in; }
+.gallery-item p { margin:0; padding:10px 12px; font-weight:700; }
+#toast {
+  position:absolute; left:50%; top:22%;
+  transform:translate(-50%, -20px);
+  padding:12px 20px; border:2px solid #342814; border-radius:12px;
+  background:#f7e5b7; color:#21190e; font-weight:900; font-size:20px;
+  opacity:0; pointer-events:none; z-index:50; transition:.2s;
+}
+#toast.show { opacity:1; transform:translate(-50%, 0); }
+@media (max-width:800px) {
+  .title-card h1{font-size:44px}
+  .upgrade-cards{grid-template-columns:1fr}
+  .upgrade-panel{max-height:90%;overflow:auto}
+}
+
+/* ===== v0.6 手机触控与全面屏适配 ===== */
+html, body {
+  height: 100%;
+  height: 100dvh;
+  overscroll-behavior: none;
+  touch-action: none;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+body { min-height: 100dvh; }
+#app {
+  min-height: 100dvh;
+  padding:
+    max(4px, env(safe-area-inset-top))
+    max(4px, env(safe-area-inset-right))
+    max(4px, env(safe-area-inset-bottom))
+    max(4px, env(safe-area-inset-left));
+}
+#game-shell {
+  width: min(100%, calc(100dvh * 16 / 9));
+  max-height: 100dvh;
+  border-width: clamp(1px, .35vw, 4px);
+  border-radius: clamp(4px, 1vw, 14px);
+  contain: layout paint style;
+}
+canvas { touch-action: none; }
+button { touch-action: manipulation; }
+
+#mobile-top-actions {
+  position: absolute;
+  z-index: 86;
+  top: max(8px, env(safe-area-inset-top));
+  right: max(8px, env(safe-area-inset-right));
+  display: flex;
+  flex-direction: row;
+  gap: 7px;
+  align-items: center;
+  pointer-events: auto;
+}
+.utility-btn {
+  min-width: 66px;
+  min-height: 38px;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border-width: 2px;
+  font-size: 14px;
+  line-height: 1;
+  box-shadow: 0 3px 0 #6d5c3b;
+  opacity: .91;
+}
+#mobile-pause-btn { display: none; }
+body.gameplay-active #mobile-pause-btn { display: inline-flex; align-items: center; justify-content: center; }
+
+#mobile-controls {
+  position: absolute;
+  inset: 0;
+  z-index: 96;
+  display: none;
+  pointer-events: none;
+}
+body.mobile-ui.gameplay-active #mobile-controls,
+body.mobile-ui.story-active #mobile-controls,
+#mobile-controls.force-visible { display: block !important; visibility: visible !important; opacity: 1 !important; }
+#joystick-zone {
+  position: absolute;
+  left: max(12px, env(safe-area-inset-left));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: clamp(116px, 23vh, 176px);
+  height: clamp(116px, 23vh, 176px);
+  pointer-events: auto;
+  touch-action: none;
+}
+#joystick-base {
+  position: absolute;
+  inset: 0;
+  border: 3px solid rgba(255, 248, 219, .68);
+  border-radius: 50%;
+  background: rgba(30, 23, 14, .72);
+  box-shadow: inset 0 0 24px rgba(0,0,0,.38), 0 4px 15px rgba(0,0,0,.27);
+  backdrop-filter: blur(2px);
+}
+#joystick-base::before,
+#joystick-base::after {
+  content: "";
+  position: absolute;
+  background: rgba(255,255,255,.18);
+  border-radius: 99px;
+}
+#joystick-base::before { left: 17%; right: 17%; top: 49%; height: 2px; }
+#joystick-base::after { top: 17%; bottom: 17%; left: 49%; width: 2px; }
+#joystick-knob {
+  position: absolute;
+  width: 48%;
+  height: 48%;
+  left: 26%;
+  top: 26%;
+  border-radius: 50%;
+  border: 3px solid #332a1bcc;
+  background: linear-gradient(#f7e8b8e8, #c59a45e8);
+  box-shadow: 0 5px 0 rgba(72, 50, 23, .72), 0 8px 20px rgba(0,0,0,.35);
+  will-change: transform;
+}
+.control-caption {
+  position: absolute;
+  left: 50%;
+  bottom: -2px;
+  transform: translate(-50%, 115%);
+  color: #fff9df;
+  font-size: clamp(11px, 2.1vh, 15px);
+  font-weight: 900;
+  text-shadow: 0 2px 4px #000;
+  pointer-events: none;
+}
+#action-cluster {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(10px, env(safe-area-inset-bottom));
+  width: clamp(190px, 37vh, 286px);
+  height: clamp(132px, 27vh, 205px);
+  pointer-events: none;
+}
+.touch-action {
+  position: absolute;
+  width: clamp(62px, 12.5vh, 94px);
+  height: clamp(62px, 12.5vh, 94px);
+  min-width: 0;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  pointer-events: auto;
+  touch-action: none;
+  color: #24170b;
+  text-shadow: 0 1px #fff7;
+  opacity: .98;
+  box-shadow: 0 5px 0 #51391e, 0 8px 20px #0005;
+}
+.touch-action strong { font-size: clamp(15px, 3vh, 23px); line-height: 1; }
+.touch-action small { font-size: clamp(8px, 1.65vh, 12px); line-height: 1.1; font-weight: 800; }
+.touch-action.attack { right: 0; bottom: 3px; background: #efbd3f; transform: scale(1.08); }
+.touch-action.eat { right: 34%; bottom: 1px; background: #92c45b; }
+.touch-action.salt { right: 5%; top: 0; background: #87cce4; }
+.touch-action.next { left: 0; top: 0; background: #dfb0e9; opacity: .65; }
+.touch-action.is-pressed {
+  transform: translateY(4px) scale(.97);
+  box-shadow: 0 1px 0 #51391e, 0 4px 12px #0005;
+  filter: brightness(1.15);
+}
+.touch-action.attack.is-pressed { transform: translateY(4px) scale(1.04); }
+.touch-action.next.available { opacity: 1; animation: nextPulse .8s ease-in-out infinite alternate; }
+@keyframes nextPulse { to { filter: brightness(1.2); transform: scale(1.06); } }
+
+/* 剧情时保留一个明确的“继续”按钮；战斗时显示完整摇杆和动作键。 */
+body.mobile-ui.story-active #mobile-controls { z-index: 96; }
+body.mobile-ui.story-active #joystick-zone,
+body.mobile-ui.story-active .touch-action.attack,
+body.mobile-ui.story-active .touch-action.eat,
+body.mobile-ui.story-active .touch-action.salt { display: none; }
+body.mobile-ui.story-active #action-cluster {
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  width: 96px; height: 96px;
+}
+body.mobile-ui.story-active .touch-action.next {
+  display: flex; left: auto; right: 0; top: auto; bottom: 0; opacity: 1;
+  width: 82px; height: 82px; background: #efbd3f;
+}
+body.mobile-ui.gameplay-active .touch-action,
+body.mobile-ui.gameplay-active #joystick-base { visibility: visible; }
+#touch-ui-btn { display: inline-flex; align-items: center; justify-content: center; }
+@media (orientation: landscape) and (max-height: 520px) {
+  body.mobile-ui #joystick-zone { width: 108px; height: 108px; bottom: max(8px, env(safe-area-inset-bottom)); }
+  body.mobile-ui #action-cluster { width: 190px; height: 126px; bottom: max(7px, env(safe-area-inset-bottom)); }
+  body.mobile-ui .touch-action { width: 58px; height: 58px; }
+  body.mobile-ui .touch-action strong { font-size: 15px; }
+  body.mobile-ui .touch-action small { font-size: 8px; }
+}
+
+.rotation-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 35%, #4b3b25, #120f0a 70%);
+  color: #21180d;
+}
+.rotation-card {
+  width: min(390px, 90vw);
+  padding: 28px;
+  border: 3px solid #332a1b;
+  border-radius: 24px;
+  background: #f2e5c5;
+  text-align: center;
+  box-shadow: 0 10px 0 #4f3d23, 0 25px 70px #000a;
+}
+.rotation-card h2 { margin: 8px 0 10px; font-size: 30px; }
+.rotation-card p { margin: 0 0 18px; line-height: 1.55; }
+.phone-rotate-icon { font-size: 70px; line-height: 1; animation: rotateHint 1.4s ease-in-out infinite; }
+@keyframes rotateHint { 50% { transform: rotate(90deg); } }
+body.mobile-ui:not(.allow-portrait) .rotation-gate { display: none; }
+
+.touch-demo {
+  min-width: 62px;
+  padding: 7px 10px;
+  border: 2px solid #5b4a2c;
+  border-radius: 99px;
+  background: #efd36e;
+  text-align: center;
+  font-weight: 900;
+}
+.mobile-help { display: none !important; }
+.ios-tip { font-size: 13px; opacity: .72; }
+
+@media (orientation: portrait) and (max-width: 900px) {
+  body.mobile-ui:not(.allow-portrait) .rotation-gate { display: flex; }
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  body.mobile-ui .mobile-help { display: flex !important; }
+  body.mobile-ui .desktop-help { display: none !important; }
+  body.mobile-ui .overlay { backdrop-filter: none; }
+  body.mobile-ui #game-shell { box-shadow: none; }
+  body.mobile-ui .title-card {
+    width: min(610px, 92%);
+    max-height: 94%;
+    overflow: auto;
+    padding: clamp(18px, 4vh, 34px) clamp(18px, 5vw, 42px);
+  }
+  body.mobile-ui .title-card h1 { font-size: clamp(38px, 10vh, 64px); }
+  body.mobile-ui .title-card h2 { font-size: clamp(25px, 6vh, 38px); }
+  body.mobile-ui .tagline { font-size: clamp(14px, 3.2vh, 20px); }
+  body.mobile-ui .menu-buttons { gap: 8px; margin: 13px auto 8px; }
+  body.mobile-ui .menu-buttons button { min-height: 44px; padding: 8px 18px; font-size: clamp(15px, 3vh, 18px); }
+  body.mobile-ui .small { margin-bottom: 0; }
+  body.mobile-ui .dialogue-box {
+    min-height: 105px;
+    padding: 28px 24px 13px;
+    font-size: clamp(16px, 3.6vh, 24px);
+  }
+  body.mobile-ui .dialogue-hint { margin-top: 6px; }
+  body.mobile-ui .upgrade-panel {
+    width: 94%;
+    max-height: 94%;
+    overflow: auto;
+    padding: 16px;
+  }
+  body.mobile-ui .upgrade-panel h2 { margin: 0; }
+  body.mobile-ui .upgrade-panel > p { margin: 6px 0; }
+  body.mobile-ui .upgrade-cards { grid-template-columns: repeat(3, 1fr); gap: 9px; margin-top: 10px; }
+  body.mobile-ui .upgrade-card { min-height: 150px; padding: 9px; }
+  body.mobile-ui .upgrade-card img { width: 62px; height: 62px; }
+  body.mobile-ui .upgrade-card h3 { font-size: 16px; margin: 4px 0; }
+  body.mobile-ui .upgrade-card p { font-size: 11px; }
+  body.mobile-ui .compact-panel,
+  body.mobile-ui .result-panel {
+    width: min(480px, 88%);
+    max-height: 92%;
+    overflow: auto;
+    padding: 18px;
+    gap: 8px;
+  }
+  body.mobile-ui .compact-panel h2,
+  body.mobile-ui .result-panel h2 { font-size: 28px; }
+  body.mobile-ui .result-panel img { width: 110px; height: 110px; }
+  body.mobile-ui .result-panel p { font-size: 15px; margin: 4px 0; }
+  body.mobile-ui .compact-panel button,
+  body.mobile-ui .result-panel button { min-height: 42px; padding: 8px 15px; font-size: 15px; }
+  body.mobile-ui .help-panel {
+    width: 92%;
+    max-height: 94%;
+    overflow: auto;
+    padding: 20px;
+  }
+  body.mobile-ui .help-panel h2 { margin-top: 0; }
+  body.mobile-ui .help-grid { gap: 8px; margin: 10px 0; }
+  body.mobile-ui .help-grid div { font-size: 13px; }
+  body.mobile-ui .gallery-window { width: 97%; height: 95%; }
+  body.mobile-ui .gallery-window header { padding: 10px 58px 9px 14px; }
+  body.mobile-ui .gallery-window h2 { font-size: 21px; }
+  body.mobile-ui .gallery-window p { font-size: 11px; }
+  body.mobile-ui .gallery-grid { grid-template-columns: repeat(2, 1fr); padding: 10px; gap: 9px; }
+  body.mobile-ui .gallery-item p { font-size: 11px; padding: 7px; }
+  body.mobile-ui #toast { top: 18%; font-size: clamp(13px, 2.8vh, 18px); padding: 8px 13px; white-space: nowrap; }
+  body.mobile-ui #mobile-top-actions { gap: 5px; }
+  body.mobile-ui .utility-btn { min-width: 58px; min-height: 34px; padding: 6px 8px; font-size: 12px; }
+}
+
+@media (max-height: 430px) and (orientation: landscape) {
+  #joystick-zone { width: 122px; height: 122px; }
+  #action-cluster { width: 205px; height: 137px; }
+  .touch-action { width: 64px; height: 64px; }
+  .touch-action strong { font-size: 16px; }
+  .touch-action small { font-size: 9px; }
+  .title-card { padding-top: 14px !important; padding-bottom: 14px !important; }
+  .eyebrow { margin-bottom: 4px; }
+  .title-card h1 { margin-top: 2px; }
+  .title-card h2 { margin: 4px 0 7px; }
+  .tagline { margin: 5px 0; }
+}
+
+@media (display-mode: standalone) {
+  #fullscreen-btn { display: none; }
+}
+
+/* 允许菜单、升级和图鉴在小屏幕上纵向滚动。 */
+.title-card, .upgrade-panel, .help-panel, .gallery-grid, .compact-panel, .result-panel {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+
+/* 旋转提示需要覆盖整个手机视口，不能被游戏壳的裁剪上下文限制。 */
+#game-shell { contain: none; }
+
+/* 继续按钮只在阶段清理完成后出现，避免遮挡战斗画面。 */
+.touch-action.next {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.touch-action.next.available {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.control-caption {
+  bottom: 5px;
+  transform: translate(-50%, 0);
+}
+
+
+/* v0.8 手机兼容兜底：由 JS 同步内联 display，同时这里保证触控层永远位于画布和剧情框上方。 */
+body.mobile-ui.gameplay-active #mobile-controls,
+body.mobile-ui.story-active #mobile-controls {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  z-index: 96 !important;
+}
+body.mobile-ui.gameplay-active #joystick-zone,
+body.mobile-ui.gameplay-active #action-cluster,
+body.mobile-ui.story-active #action-cluster {
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+body.mobile-ui.gameplay-active .touch-action {
+  display: flex !important;
+}
+body.mobile-ui.gameplay-active .touch-action.next:not(.available) {
+  display: flex !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  body.mobile-ui #joystick-zone { width: 118px !important; height: 118px !important; }
+  body.mobile-ui #action-cluster { width: 210px !important; height: 142px !important; }
+  body.mobile-ui .touch-action { width: 66px !important; height: 66px !important; }
+}

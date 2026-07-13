@@ -1,0 +1,120 @@
+"use strict";
+const CACHE_NAME="toilet-edge-mobile-v0.8.0-touch-fix";
+const CORE_FILES=[
+  "./",
+  "./index.html",
+  "./style.css",
+  "./game.js",
+  "./manifest.webmanifest",
+  "./favicon.ico",
+  "./assets/icons/icon-192.png",
+  "./assets/icons/icon-512.png",
+  "./assets/game/characters/player/hero_attack_0.png",
+  "./assets/game/characters/player/hero_attack_1.png",
+  "./assets/game/characters/player/hero_attack_2.png",
+  "./assets/game/characters/player/hero_attack_3.png",
+  "./assets/game/characters/player/hero_attack_4.png",
+  "./assets/game/characters/player/hero_attack_5.png",
+  "./assets/game/characters/player/hero_eat.png",
+  "./assets/game/characters/player/hero_grass_strand.png",
+  "./assets/game/characters/player/hero_hurt.png",
+  "./assets/game/characters/player/hero_idle_0.png",
+  "./assets/game/characters/player/hero_idle_1.png",
+  "./assets/game/characters/player/hero_idle_2.png",
+  "./assets/game/characters/player/hero_idle_3.png",
+  "./assets/game/characters/player/hero_knockback.png",
+  "./assets/game/characters/player/hero_run_0.png",
+  "./assets/game/characters/player/hero_run_1.png",
+  "./assets/game/characters/player/hero_run_2.png",
+  "./assets/game/characters/player/hero_run_3.png",
+  "./assets/game/characters/player/hero_run_4.png",
+  "./assets/game/characters/player/hero_run_5.png",
+  "./assets/game/characters/player/hero_run_6.png",
+  "./assets/game/characters/player/hero_salt_bag_pose.png",
+  "./assets/game/characters/player/hero_salt_throw.png",
+  "./assets/game/characters/player/hero_victory.png",
+  "./assets/game/enemies/snails/armored_snail_crawl_0.png",
+  "./assets/game/enemies/snails/armored_snail_crawl_1.png",
+  "./assets/game/enemies/snails/armored_snail_dead.png",
+  "./assets/game/enemies/snails/armored_snail_hit.png",
+  "./assets/game/enemies/snails/bloated_snail_crawl_0.png",
+  "./assets/game/enemies/snails/bloated_snail_dead.png",
+  "./assets/game/enemies/snails/bloated_snail_hit.png",
+  "./assets/game/enemies/snails/fast_snail_crawl_0.png",
+  "./assets/game/enemies/snails/fast_snail_crawl_1.png",
+  "./assets/game/enemies/snails/fast_snail_dead.png",
+  "./assets/game/enemies/snails/fast_snail_hit.png",
+  "./assets/game/enemies/snails/ghost_snail_crawl_0.png",
+  "./assets/game/enemies/snails/ghost_snail_crawl_1.png",
+  "./assets/game/enemies/snails/ghost_snail_dead.png",
+  "./assets/game/enemies/snails/ghost_snail_hit.png",
+  "./assets/game/enemies/snails/giant_snail_action_idle.png",
+  "./assets/game/enemies/snails/giant_snail_alt.png",
+  "./assets/game/enemies/snails/giant_snail_death.png",
+  "./assets/game/enemies/snails/giant_snail_idle.png",
+  "./assets/game/enemies/snails/giant_snail_lunge.png",
+  "./assets/game/enemies/snails/giant_snail_shell_spin.png",
+  "./assets/game/enemies/snails/giant_snail_stunned.png",
+  "./assets/game/enemies/snails/snail_back.png",
+  "./assets/game/enemies/snails/snail_crawl_0.png",
+  "./assets/game/enemies/snails/snail_crawl_1.png",
+  "./assets/game/enemies/snails/snail_dead.png",
+  "./assets/game/enemies/snails/snail_front.png",
+  "./assets/game/enemies/snails/snail_hit.png",
+  "./assets/game/enemies/snails/snail_side.png",
+  "./assets/game/enemies/snails/snail_stunned.png",
+  "./assets/game/environments/rural_background_refined.jpg",
+  "./assets/game/hazards/poop_active.png",
+  "./assets/game/hazards/poop_harmless.png",
+  "./assets/game/hazards/poop_large.png",
+  "./assets/game/hazards/poop_medium.png",
+  "./assets/game/hazards/poop_mound_flies.png",
+  "./assets/game/hazards/poop_puddle.png",
+  "./assets/game/hazards/poop_small.png",
+  "./assets/game/hazards/poop_stepped.png",
+  "./assets/game/hazards/poop_tall_stack.png",
+  "./assets/game/hazards/poop_tiny.png",
+  "./assets/game/hazards/poop_toxic_puddle.png",
+  "./assets/game/hazards/poop_warning.png",
+  "./assets/game/pickups/condensed_lump.png",
+  "./assets/game/pickups/dead_snail_fresh.png",
+  "./assets/game/pickups/dead_snail_moldy.png",
+  "./assets/game/pickups/dead_snail_stale.png",
+  "./assets/game/pickups/dead_snail_very_stale.png",
+  "./assets/game/pickups/experience_orb.png",
+  "./assets/game/pickups/frenzy_face.png",
+  "./assets/game/pickups/heart.png",
+  "./assets/game/pickups/mystery_lump.png",
+  "./assets/game/pickups/salt_refill.png",
+  "./assets/game/ui_previews/hazard_crops_preview_v2.png",
+  "./assets/game/ui_previews/hero_crops_preview_v2.png",
+  "./assets/game/ui_previews/snail_crops_preview_v2.png",
+  "./assets/game/预览_原始素材重裁切/主角原始素材重裁切预览.jpg",
+  "./assets/game/预览_原始素材重裁切/蜗牛原始素材重裁切预览.jpg",
+  "./assets/game/预览_原始素材重裁切/粑粑原始素材重裁切预览.jpg",
+  "./assets/game/素材裁切清单_original_assets_v03.json",
+  "./assets/music/bgm_loop.mp3"
+];
+self.addEventListener("install",event=>{
+  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE_FILES)).then(()=>self.skipWaiting()));
+});
+self.addEventListener("activate",event=>{
+  event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE_NAME).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));
+});
+self.addEventListener("fetch",event=>{
+  if(event.request.method!=="GET")return;
+  const url=new URL(event.request.url);
+  if(url.origin!==self.location.origin)return;
+  const isAppShell=/\/(index\.html|game\.js|style\.css|service-worker\.js)$/.test(url.pathname)||url.pathname.endsWith("/");
+  if(isAppShell){
+    event.respondWith(fetch(event.request,{cache:"no-store"}).then(response=>{
+      if(response&&response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy));}
+      return response;
+    }).catch(()=>caches.match(event.request).then(hit=>hit||caches.match("./index.html"))));
+    return;
+  }
+  event.respondWith(caches.match(event.request).then(hit=>hit||fetch(event.request).then(response=>{
+    if(response&&response.ok){const copy=response.clone();caches.open(CACHE_NAME).then(cache=>cache.put(event.request,copy));}
+    return response;
+  }).catch(()=>caches.match("./index.html"))));
+});

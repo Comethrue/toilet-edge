@@ -1,0 +1,17 @@
+{
+  "name": "旱厕边缘：死蜗牛肉鸽",
+  "short_name": "旱厕边缘",
+  "description": "单人横版动作肉鸽手机触控版。活的我不敢抓，死了有段时间的可以。",
+  "lang": "zh-CN",
+  "start_url": "./index.html?mobile=1",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "landscape",
+  "background_color": "#17140f",
+  "theme_color": "#17140f",
+  "icons": [
+    {"src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

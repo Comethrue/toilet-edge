@@ -1,0 +1,1370 @@
+[
+  {
+    "file": "assets/game/characters/player/hero_idle_0.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      30,
+      60,
+      128,
+      205
+    ],
+    "object_size": [
+      144,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_idle_1.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      140,
+      60,
+      240,
+      205
+    ],
+    "object_size": [
+      146,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_idle_2.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      260,
+      60,
+      360,
+      205
+    ],
+    "object_size": [
+      133,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_idle_3.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      370,
+      60,
+      475,
+      205
+    ],
+    "object_size": [
+      141,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_run_0.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      485,
+      55,
+      610,
+      205
+    ],
+    "object_size": [
+      164,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_run_1.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      615,
+      55,
+      735,
+      205
+    ],
+    "object_size": [
+      177,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_run_2.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      750,
+      55,
+      865,
+      205
+    ],
+    "object_size": [
+      163,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_run_3.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      885,
+      55,
+      1005,
+      205
+    ],
+    "object_size": [
+      138,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_run_4.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      1025,
+      55,
+      1148,
+      205
+    ],
+    "object_size": [
+      138,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_run_5.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      1170,
+      55,
+      1285,
+      205
+    ],
+    "object_size": [
+      153,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_run_6.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      1300,
+      55,
+      1420,
+      205
+    ],
+    "object_size": [
+      145,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_attack_0.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      35,
+      480,
+      180,
+      605
+    ],
+    "object_size": [
+      246,
+      200
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_attack_1.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      185,
+      480,
+      330,
+      605
+    ],
+    "object_size": [
+      246,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_attack_2.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      325,
+      480,
+      505,
+      605
+    ],
+    "object_size": [
+      246,
+      179
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_attack_3.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      545,
+      480,
+      705,
+      605
+    ],
+    "object_size": [
+      246,
+      194
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_attack_4.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      705,
+      475,
+      845,
+      605
+    ],
+    "object_size": [
+      238,
+      210
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_attack_5.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      850,
+      468,
+      1040,
+      605
+    ],
+    "object_size": [
+      231,
+      210
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_salt_throw.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      25,
+      680,
+      215,
+      815
+    ],
+    "object_size": [
+      230,
+      159
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_eat.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      280,
+      680,
+      450,
+      815
+    ],
+    "object_size": [
+      187,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_hurt.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      495,
+      680,
+      635,
+      815
+    ],
+    "object_size": [
+      178,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_knockback.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      660,
+      675,
+      845,
+      815
+    ],
+    "object_size": [
+      220,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_victory.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      875,
+      675,
+      1035,
+      825
+    ],
+    "object_size": [
+      180,
+      205
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_grass_strand.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      1125,
+      275,
+      1345,
+      520
+    ],
+    "object_size": [
+      188,
+      230
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/characters/player/hero_salt_bag_pose.png",
+    "source": "character_animation_sheet.png",
+    "box": [
+      1080,
+      665,
+      1365,
+      895
+    ],
+    "object_size": [
+      228,
+      230
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/snail_front.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      25,
+      150,
+      130,
+      242
+    ],
+    "object_size": [
+      110,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/snail_side.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      145,
+      145,
+      255,
+      242
+    ],
+    "object_size": [
+      160,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/snail_back.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      255,
+      145,
+      355,
+      242
+    ],
+    "object_size": [
+      199,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/snail_crawl_0.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      300,
+      162,
+      398,
+      242
+    ],
+    "object_size": [
+      143,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/snail_crawl_1.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      400,
+      162,
+      470,
+      242
+    ],
+    "object_size": [
+      148,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/snail_hit.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      470,
+      155,
+      560,
+      242
+    ],
+    "object_size": [
+      126,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/snail_stunned.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      560,
+      150,
+      635,
+      242
+    ],
+    "object_size": [
+      108,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/snail_dead.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      645,
+      178,
+      730,
+      245
+    ],
+    "object_size": [
+      174,
+      115
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/fast_snail_crawl_0.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      305,
+      385,
+      405,
+      440
+    ],
+    "object_size": [
+      220,
+      103
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/fast_snail_crawl_1.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      405,
+      385,
+      515,
+      440
+    ],
+    "object_size": [
+      220,
+      94
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/fast_snail_hit.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      480,
+      370,
+      600,
+      440
+    ],
+    "object_size": [
+      220,
+      119
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/fast_snail_dead.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      635,
+      390,
+      725,
+      440
+    ],
+    "object_size": [
+      220,
+      94
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/armored_snail_crawl_0.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      300,
+      560,
+      410,
+      642
+    ],
+    "object_size": [
+      220,
+      122
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/armored_snail_crawl_1.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      405,
+      560,
+      520,
+      642
+    ],
+    "object_size": [
+      202,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/armored_snail_hit.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      485,
+      555,
+      600,
+      642
+    ],
+    "object_size": [
+      199,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/armored_snail_dead.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      635,
+      570,
+      725,
+      642
+    ],
+    "object_size": [
+      211,
+      115
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/ghost_snail_crawl_0.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      880,
+      360,
+      985,
+      445
+    ],
+    "object_size": [
+      167,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/ghost_snail_crawl_1.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      990,
+      355,
+      1100,
+      445
+    ],
+    "object_size": [
+      183,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/ghost_snail_hit.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      1110,
+      355,
+      1215,
+      445
+    ],
+    "object_size": [
+      194,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/ghost_snail_dead.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      1240,
+      365,
+      1325,
+      445
+    ],
+    "object_size": [
+      97,
+      115
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/bloated_snail_crawl_0.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      1030,
+      160,
+      1140,
+      245
+    ],
+    "object_size": [
+      201,
+      135
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/bloated_snail_hit.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      1135,
+      150,
+      1250,
+      245
+    ],
+    "object_size": [
+      220,
+      117
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/bloated_snail_dead.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      1290,
+      150,
+      1420,
+      245
+    ],
+    "object_size": [
+      220,
+      105
+    ],
+    "anchor": [
+      128,
+      230
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/giant_snail_idle.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      755,
+      515,
+      1010,
+      645
+    ],
+    "object_size": [
+      248,
+      131
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/giant_snail_action_idle.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      20,
+      900,
+      305,
+      1030
+    ],
+    "object_size": [
+      248,
+      130
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/giant_snail_lunge.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      335,
+      905,
+      585,
+      1030
+    ],
+    "object_size": [
+      248,
+      132
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/giant_snail_shell_spin.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      600,
+      885,
+      865,
+      1030
+    ],
+    "object_size": [
+      248,
+      195
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/giant_snail_stunned.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      915,
+      895,
+      1120,
+      1030
+    ],
+    "object_size": [
+      225,
+      200
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/giant_snail_death.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      1130,
+      900,
+      1405,
+      1040
+    ],
+    "object_size": [
+      248,
+      118
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/enemies/snails/giant_snail_alt.png",
+    "source": "snail_enemy_sheet.png",
+    "box": [
+      1030,
+      515,
+      1390,
+      645
+    ],
+    "object_size": [
+      248,
+      125
+    ],
+    "anchor": [
+      128,
+      238
+    ]
+  },
+  {
+    "file": "assets/game/hazards/poop_tiny.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      45,
+      135,
+      125,
+      205
+    ],
+    "object_size": [
+      160,
+      92
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/hazards/poop_small.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      155,
+      105,
+      270,
+      205
+    ],
+    "object_size": [
+      170,
+      114
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/hazards/poop_medium.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      300,
+      80,
+      440,
+      205
+    ],
+    "object_size": [
+      200,
+      137
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/hazards/poop_large.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      455,
+      60,
+      625,
+      205
+    ],
+    "object_size": [
+      210,
+      173
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/hazards/poop_active.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      155,
+      330,
+      300,
+      450
+    ],
+    "object_size": [
+      141,
+      150
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/hazards/poop_warning.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      315,
+      305,
+      480,
+      450
+    ],
+    "object_size": [
+      171,
+      150
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/hazards/poop_puddle.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      35,
+      555,
+      235,
+      620
+    ],
+    "object_size": [
+      230,
+      68
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/hazards/poop_toxic_puddle.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      500,
+      555,
+      690,
+      625
+    ],
+    "object_size": [
+      219,
+      105
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/hazards/poop_mound_flies.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      285,
+      545,
+      450,
+      625
+    ],
+    "object_size": [
+      200,
+      115
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/hazards/poop_stepped.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      505,
+      305,
+      650,
+      455
+    ],
+    "object_size": [
+      145,
+      150
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/hazards/poop_tall_stack.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      645,
+      45,
+      805,
+      205
+    ],
+    "object_size": [
+      157,
+      180
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/hazards/poop_harmless.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      45,
+      320,
+      150,
+      450
+    ],
+    "object_size": [
+      161,
+      150
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/pickups/heart.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      60,
+      755,
+      155,
+      850
+    ],
+    "object_size": [
+      133,
+      145
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/pickups/experience_orb.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      240,
+      745,
+      350,
+      850
+    ],
+    "object_size": [
+      138,
+      145
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/pickups/frenzy_face.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      425,
+      730,
+      535,
+      850
+    ],
+    "object_size": [
+      133,
+      145
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/pickups/salt_refill.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      610,
+      745,
+      720,
+      850
+    ],
+    "object_size": [
+      151,
+      145
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/pickups/dead_snail_fresh.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      895,
+      380,
+      990,
+      500
+    ],
+    "object_size": [
+      115,
+      145
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/pickups/dead_snail_stale.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      1030,
+      380,
+      1125,
+      500
+    ],
+    "object_size": [
+      111,
+      145
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/pickups/dead_snail_very_stale.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      1165,
+      385,
+      1260,
+      500
+    ],
+    "object_size": [
+      111,
+      145
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/pickups/dead_snail_moldy.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      1300,
+      380,
+      1415,
+      500
+    ],
+    "object_size": [
+      144,
+      145
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/pickups/condensed_lump.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      880,
+      570,
+      980,
+      690
+    ],
+    "object_size": [
+      82,
+      145
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  },
+  {
+    "file": "assets/game/pickups/mystery_lump.png",
+    "source": "hazards_pickups_sheet.png",
+    "box": [
+      1170,
+      565,
+      1270,
+      690
+    ],
+    "object_size": [
+      141,
+      145
+    ],
+    "anchor": [
+      128,
+      232
+    ]
+  }
+]

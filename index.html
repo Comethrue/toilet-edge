@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#17140f">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="旱厕边缘">
+  <meta name="format-detection" content="telephone=no">
+  <title>旱厕边缘：死蜗牛肉鸽（手机触控修复版 v0.8）</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <div id="game-shell">
+      <canvas id="game" width="1280" height="720" aria-label="旱厕边缘游戏画面"></canvas>
+
+      <div id="mobile-top-actions" aria-label="快捷功能">
+        <button id="touch-ui-btn" class="utility-btn" type="button" aria-label="显示或隐藏手机操作按键">触控：开</button>
+        <button id="mobile-pause-btn" class="utility-btn" type="button" aria-label="暂停游戏">暂停</button>
+        <button id="fullscreen-btn" class="utility-btn" type="button" aria-label="进入全屏">全屏</button>
+      </div>
+
+      <div id="mobile-controls" aria-label="手机触控操作区">
+        <div id="joystick-zone" role="application" aria-label="虚拟摇杆">
+          <div id="joystick-base">
+            <div id="joystick-knob"></div>
+          </div>
+          <span class="control-caption">移动</span>
+        </div>
+        <div id="action-cluster">
+          <button class="touch-action salt" data-mobile-action="salt" type="button"><strong>盐爆</strong><small>范围技能</small></button>
+          <button class="touch-action eat" data-mobile-action="eat" type="button"><strong>吃</strong><small>死蜗牛</small></button>
+          <button class="touch-action attack" data-mobile-action="attack" type="button"><strong>攻击</strong><small>木棍</small></button>
+          <button class="touch-action next" data-mobile-action="next" type="button"><strong>继续</strong><small>下一阶段</small></button>
+        </div>
+      </div>
+
+      <section id="rotate-device" class="rotation-gate" aria-label="横屏提示">
+        <div class="rotation-card">
+          <div class="phone-rotate-icon">↻</div>
+          <h2>把手机横过来</h2>
+          <p>横屏才能看清蜗牛和粑粑之间复杂的地缘关系。</p>
+          <button id="portrait-continue-btn" type="button">仍然竖屏玩</button>
+        </div>
+      </section>
+
+      <section id="loading" class="overlay visible">
+        <div class="panel loading-panel">
+          <div class="spinner"></div>
+          <h1>正在整理童年记忆……</h1>
+          <p id="loading-text">加载素材 0 / 0</p>
+        </div>
+      </section>
+
+      <section id="menu" class="overlay">
+        <div class="title-card">
+          <p class="eyebrow">单人横版动作肉鸽 · 手机触控修复版 v0.8</p>
+          <h1>旱厕边缘</h1>
+          <h2>死蜗牛肉鸽</h2>
+          <p class="tagline">“活的我不敢抓，死了有段时间的可以。”</p>
+          <div class="menu-buttons">
+            <button id="start-btn" class="primary">开始回忆</button>
+            <button id="install-btn" hidden>安装到手机桌面</button>
+            <button id="gallery-btn">素材图鉴</button>
+            <button id="help-btn">操作说明</button>
+          </div>
+          <p class="small">手机横屏直接游玩：左侧摇杆移动，右侧按钮攻击、进食和盐爆。进入剧情后显示“继续”键，进入战斗后强制显示摇杆与攻击、吃、盐爆按键；右上角可手动恢复触控界面。</p>
+        </div>
+      </section>
+
+      <section id="dialogue" class="overlay bottom-overlay">
+        <div class="dialogue-box">
+          <div id="speaker" class="speaker">角色1</div>
+          <p id="dialogue-text"></p>
+          <div class="dialogue-hint">点击画面 / 空格 / Enter 继续</div>
+        </div>
+      </section>
+
+      <section id="upgrade" class="overlay">
+        <div class="panel upgrade-panel">
+          <h2>反常识升级</h2>
+          <p>没那么多智慧……当时！选择一项能力。</p>
+          <div id="upgrade-cards" class="upgrade-cards"></div>
+        </div>
+      </section>
+
+      <section id="pause" class="overlay">
+        <div class="panel compact-panel">
+          <h2>游戏暂停</h2>
+          <button id="resume-btn" class="primary">继续游戏</button>
+          <button id="restart-btn">重新开始</button>
+          <button id="pause-gallery-btn">素材图鉴</button>
+          <button id="menu-btn">返回主菜单</button>
+        </div>
+      </section>
+
+      <section id="result" class="overlay">
+        <div class="panel result-panel">
+          <img id="result-image" alt="" src="assets/game/characters/player/hero_victory.png">
+          <h2 id="result-title">回忆结束</h2>
+          <p id="result-text"></p>
+          <button id="result-restart-btn" class="primary">再来一局</button>
+          <button id="result-gallery-btn">查看全部素材</button>
+          <button id="result-menu-btn">返回主菜单</button>
+        </div>
+      </section>
+
+      <section id="help" class="overlay">
+        <div class="panel help-panel">
+          <button class="close-button" data-close="help">×</button>
+          <h2>操作说明</h2>
+          <div class="help-grid">
+            <div class="mobile-help"><span class="touch-demo">摇杆</span><span>手机左侧虚拟摇杆：上下左右移动</span></div>
+            <div class="mobile-help"><span class="touch-demo">攻击</span><span>右侧黄色按钮：木棍攻击</span></div>
+            <div class="mobile-help"><span class="touch-demo">吃</span><span>右侧绿色按钮：吃成熟的死蜗牛</span></div>
+            <div class="mobile-help"><span class="touch-demo">盐爆</span><span>右侧蓝色按钮：范围技能</span></div>
+            <div class="desktop-help"><kbd>WASD</kbd><kbd>方向键</kbd><span>上下左右移动</span></div>
+            <div class="desktop-help"><kbd>J</kbd><kbd>空格</kbd><span>木棍攻击</span></div>
+            <div class="desktop-help"><kbd>E</kbd><kbd>K</kbd><span>吃成熟的死蜗牛</span></div>
+            <div class="desktop-help"><kbd>Q</kbd><kbd>L</kbd><span>盐爆范围技能</span></div>
+            <div class="desktop-help"><kbd>F</kbd><span>阶段清理后继续</span></div>
+            <div class="desktop-help"><kbd>R</kbd><span>重新开始</span></div>
+            <div class="desktop-help"><kbd>Esc</kbd><span>暂停</span></div>
+          </div>
+          <p>普通状态踩到粑粑会扣血。吃够蜗牛进入“低智慧”后，粑粑会暂时变成经验来源。</p>
+          <p class="ios-tip">iPhone / iPad：用 Safari 打开后，点“分享”→“添加到主屏幕”，即可像 App 一样启动。</p>
+        </div>
+      </section>
+
+      <section id="gallery" class="overlay gallery-overlay">
+        <div class="gallery-window">
+          <header>
+            <div>
+              <h2>全部素材图鉴</h2>
+              <p>游戏运行贴图来自原先生成的素材设计板，完整素材仍全部收录。</p>
+            </div>
+            <button class="close-button" data-close="gallery">×</button>
+          </header>
+          <div id="gallery-grid" class="gallery-grid"></div>
+        </div>
+      </section>
+
+      <div id="toast" aria-live="polite"></div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+  <script id="bgm-loop-bootstrap">
+  (() => {
+    "use strict";
+    if (window.__TOILET_EDGE_BGM_BOOTSTRAPPED__) return;
+    window.__TOILET_EDGE_BGM_BOOTSTRAPPED__ = true;
+
+    const BGM_PATH = "assets/music/bgm_loop.mp3";
+    const BGM_SRC = (window.__EMBEDDED_ASSETS && window.__EMBEDDED_ASSETS[BGM_PATH]) || BGM_PATH;
+    const STORE_KEY = "toilet_edge_bgm_enabled";
+    const VOL_KEY = "toilet_edge_bgm_volume";
+    let audio = null;
+    let enabled = true;
+    let volume = 0.42;
+
+    try {
+      enabled = localStorage.getItem(STORE_KEY) !== "0";
+      const savedVolume = parseFloat(localStorage.getItem(VOL_KEY) || "0.42");
+      if (!Number.isNaN(savedVolume)) volume = Math.max(0, Math.min(1, savedVolume));
+    } catch (_) {}
+
+    function ensureAudio() {
+      if (audio) return audio;
+      audio = new Audio(BGM_SRC);
+      audio.loop = true;
+      audio.preload = "auto";
+      audio.volume = volume;
+      audio.setAttribute("playsinline", "");
+      audio.addEventListener("ended", () => {
+        try { audio.currentTime = 0; audio.play().catch(() => {}); } catch (_) {}
+      });
+      return audio;
+    }
+
+    function updateButton() {
+      const btn = document.getElementById("bgm-toggle-button");
+      if (btn) btn.textContent = enabled ? "音乐开" : "音乐关";
+    }
+
+    function playBgm() {
+      if (!enabled || document.hidden) return;
+      const a = ensureAudio();
+      a.volume = volume;
+      a.play().catch(() => {});
+    }
+
+    function pauseBgm() { if (audio) audio.pause(); }
+
+    function setEnabled(value) {
+      enabled = !!value;
+      try { localStorage.setItem(STORE_KEY, enabled ? "1" : "0"); } catch (_) {}
+      updateButton();
+      if (enabled) playBgm(); else pauseBgm();
+    }
+
+    function installButton() {
+      if (document.getElementById("bgm-toggle-button")) return;
+      const host = document.getElementById("mobile-top-actions") || document.getElementById("game-shell") || document.body;
+      const btn = document.createElement("button");
+      btn.id = "bgm-toggle-button";
+      btn.className = "utility-btn";
+      btn.type = "button";
+      btn.title = "开启或关闭循环背景音乐";
+      btn.textContent = enabled ? "音乐开" : "音乐关";
+      btn.addEventListener("click", (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        setEnabled(!enabled);
+      });
+      host.appendChild(btn);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => { installButton(); setTimeout(playBgm, 80); });
+    document.addEventListener("pointerdown", playBgm, { passive: true });
+    document.addEventListener("keydown", playBgm, { passive: true });
+    document.addEventListener("visibilitychange", () => { if (document.hidden) pauseBgm(); else playBgm(); });
+
+    window.__TOILET_EDGE_BGM__ = {
+      play: playBgm,
+      pause: pauseBgm,
+      toggle: () => setEnabled(!enabled),
+      setEnabled,
+      setVolume(v) {
+        volume = Math.max(0, Math.min(1, Number(v) || 0));
+        if (audio) audio.volume = volume;
+        try { localStorage.setItem(VOL_KEY, String(volume)); } catch (_) {}
+      },
+      get enabled() { return enabled; },
+      get audio() { return audio; }
+    };
+  })();
+  </script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      addEventListener("load", () => navigator.serviceWorker.register("service-worker.js?v=0.8.0", {updateViaCache:"none"}).then(reg=>reg.update()).catch(() => {}));
+    }
+  </script>
+</body>
+</html>
